@@ -1,0 +1,64 @@
+/* Seasonal theme. Applied only while <html data-theme="christmas"> is set (see christmas.ts). */
+:root[data-theme="christmas"] {
+  color: #f5efe0;
+  background: #0f2a1f;
+  --purple: #e0b04a;
+  --muted: #a9c2b3;
+  --border: #2c5a44;
+  --card: #16382a;
+  --field: #0f2a1f;
+  --soft: #1d4533;
+  --on-accent: #1a1a1a;
+}
+[data-theme="christmas"] body { background: #0f2a1f; }
+[data-theme="christmas"] main { position: relative; z-index: 1; }
+[data-theme="christmas"] :focus-visible { outline-color: #e0b04a; }
+[data-theme="christmas"] input { color: #f5efe0; background: var(--field); border-color: var(--border); }
+[data-theme="christmas"] input::placeholder { color: #7f9d8c; }
+[data-theme="christmas"] .entry-card,
+[data-theme="christmas"] .voting-panel,
+[data-theme="christmas"] .people-panel { background: var(--card); border-color: var(--border); box-shadow: none; }
+[data-theme="christmas"] .primary { color: var(--on-accent); box-shadow: none; }
+[data-theme="christmas"] .primary:hover:not(:disabled) { background: #edc566; }
+[data-theme="christmas"] .secondary { color: #f5efe0; background: var(--field); border-color: var(--border); }
+[data-theme="christmas"] .secondary:hover { background: var(--soft); }
+[data-theme="christmas"] .share-bar { background: var(--card); border-color: var(--border); }
+[data-theme="christmas"] .share-bar input { color: var(--muted); background: var(--field); border-color: var(--border); }
+[data-theme="christmas"] .round-label,
+[data-theme="christmas"] .table-note,
+[data-theme="christmas"] .people-note,
+[data-theme="christmas"] .person-info > span,
+[data-theme="christmas"] .you { color: var(--muted); }
+[data-theme="christmas"] .table-note,
+[data-theme="christmas"] .people-note { border-top-color: var(--border); }
+[data-theme="christmas"] .vote-feedback { color: #d7e3da; }
+[data-theme="christmas"] .status-pill,
+[data-theme="christmas"] .count { color: var(--muted); background: var(--soft); }
+[data-theme="christmas"] .status-pill.revealed { color: #8fd6b3; background: #1d4a38; }
+[data-theme="christmas"] .vote-card { background: var(--field); border-color: var(--border); color: #f5efe0; }
+[data-theme="christmas"] .vote-card:hover:not(:disabled) { border-color: #e0b04a; background: var(--soft); }
+[data-theme="christmas"] .vote-card.selected { border-color: #e0b04a; background: #e0b04a; color: var(--on-accent); box-shadow: 0 3px 10px #e0b04a30; }
+[data-theme="christmas"] .vote-card:disabled:not(.selected) { background: #11301f; color: #6f8c7b; border-color: #1f4433; }
+[data-theme="christmas"] .avatar { color: #e0b04a; background: var(--soft); }
+[data-theme="christmas"] .avatar-1 { color: #8fd6b3; background: #1d4a38; }
+[data-theme="christmas"] .avatar-2 { color: #f0c987; background: #4a3b1d; }
+[data-theme="christmas"] .avatar-3 { color: #9cc3e6; background: #1d3a4a; }
+[data-theme="christmas"] .remove-person { color: var(--muted); }
+[data-theme="christmas"] .remove-person:hover { background: #4a2227; color: #f0a8b0; }
+[data-theme="christmas"] .person-vote { color: var(--muted); border-color: var(--border); }
+[data-theme="christmas"] .person-vote.voted,
+[data-theme="christmas"] .person-vote.visible-vote { background: var(--soft); border-color: #e0b04a66; color: #e0b04a; }
+[data-theme="christmas"] .banner { color: #d7e3da; background: var(--card); border-color: var(--border); }
+[data-theme="christmas"] .toasts .banner { box-shadow: 0 10px 30px #0008; }
+[data-theme="christmas"] .error { color: #f0a8b0; background: #3a1d22; border-color: #5c2b33; }
+[data-theme="christmas"] .warning { color: #f0c987; background: #3a2f17; border-color: #5c4a22; }
+
+.xmas-lights, .xmas-snow { position: fixed; left: 0; right: 0; top: 0; pointer-events: none; }
+.xmas-lights { height: 34px; z-index: 15; }
+.xmas-lights::before { content: ""; position: absolute; left: -2%; right: -2%; top: -12px; height: 26px; border-bottom: 2px solid #3b6b53; border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+.xmas-lights i { position: absolute; top: 8px; width: 10px; height: 15px; border-radius: 50% 50% 55% 55%; background: var(--c); box-shadow: 0 0 10px 2px var(--c); animation: xmas-twinkle 2.4s infinite ease-in-out; }
+.xmas-snow { bottom: 0; z-index: 0; overflow: hidden; }
+.xmas-snow b { position: absolute; top: -10px; border-radius: 50%; background: #fff; opacity: .85; animation: xmas-fall linear infinite; }
+@keyframes xmas-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes xmas-fall { to { transform: translate(var(--dx), 105vh); } }
+@media (prefers-reduced-motion: reduce) { .xmas-lights i { animation: none; } }

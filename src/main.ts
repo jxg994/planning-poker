@@ -1,4 +1,5 @@
 import './style.css';
+import { startChristmas } from './christmas.ts';
 import { launchFireworks } from './fireworks.ts';
 import { NtfyTransport, ntfyUrl, topicFor } from './ntfy.ts';
 import { Room } from './room.ts';
@@ -348,3 +349,4 @@ window.addEventListener('pageshow', (event) => {
   }
 });
 render();
+startChristmas();
